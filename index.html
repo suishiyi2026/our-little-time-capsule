@@ -1,0 +1,618 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Little Time Capsule</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/photo-wall.css">
+    <link rel="stylesheet" href="css/annual-report.css">
+    <link rel="stylesheet" href="css/music-player.css">
+    <link rel="stylesheet" href="css/wish-wall.css">
+    <!-- 2027 跨年后主题：独立覆盖样式，不改动旧主题 -->
+    <link rel="stylesheet" href="css/style-2027.css">
+    <link rel="stylesheet" href="css/share-center.css">
+    <link rel="stylesheet" href="css/games.css">
+    <link rel="stylesheet" href="css/friend-wall.css">
+    <link rel="stylesheet" href="css/sound-memory.css">
+</head>
+
+<body>
+    <div class="stars"></div>
+
+    <main class="container">
+        <p class="subtitle">A LITTLE TIME CAPSULE</p>
+
+        <h1>2026 → 2027</h1>
+
+        <p class="description">
+            愿我们把这一年的故事，收藏在星光里。
+        </p>
+
+        <!-- 2027 双语烟花祝福区：跨年后随机绽放 -->
+        <div class="blessing-fireworks" id="blessingFireworks" aria-hidden="true"></div>
+
+        <div class="countdown">
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>天</small>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>小时</small>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>分钟</small>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>秒</small>
+            </div>
+        </div>
+
+        <p id="message">距离新的一年，还有一点时间。</p>
+
+        <!-- 跨年音乐播放器 -->
+        <section class="music-player" id="musicPlayer" aria-label="跨年音乐播放器">
+            <p class="music-eyebrow">SOUNDS OF A NEW YEAR</p>
+            <h2 id="musicHeading">2026 · 温柔告别</h2>
+            <p class="music-track-title" id="musicTrackTitle">准备好听一段音乐了吗？</p>
+            <p class="music-track-note" id="musicTrackNote">点击播放，收藏这一刻。</p>
+
+            <div class="music-controls">
+                <button type="button" id="musicPrev" aria-label="上一首">⏮</button>
+                <button type="button" id="musicPlay" class="music-play-button">▶ 播放</button>
+                <button type="button" id="musicNext" aria-label="下一首">⏭</button>
+            </div>
+
+            <label class="music-volume-label" for="musicVolume">
+                音量 <span id="musicVolumeValue">60%</span>
+            </label>
+            <input id="musicVolume" class="music-volume" type="range"
+                   min="0" max="1" step="0.01" value="0.6">
+            <p class="music-status" id="musicStatus" aria-live="polite">
+                音乐将在你点击播放后开始。
+            </p>
+            <audio id="timeCapsuleAudio" preload="metadata"></audio>
+        </section>
+
+        <button onclick="showBlessing()">
+            ✨ 点击领取一份祝福
+        </button>
+
+        
+<p id="blessing"></p>
+<!-- 六大功能入口 -->
+<section class="capsule-navigation" id="capsuleNavigation">
+
+    <p class="section-subtitle">EXPLORE YOUR TIME CAPSULE</p>
+
+    <h2>打开这份时间胶囊</h2>
+
+    <p class="navigation-description">
+        每一段经历、每一个愿望，都值得被认真收藏。
+    </p>
+
+    <div class="feature-grid">
+
+        <a class="feature-card" href="#annualReport">
+            <span class="feature-number">01</span>
+            <span class="feature-icon">📖</span>
+            <h3>我的年度成绩单</h3>
+            <p>记录这一年读过、看过、经历过的事。</p>
+            <span class="feature-action">去看看 →</span>
+        </a>
+
+        <a class="feature-card" href="#soundMemory">
+            <span class="feature-number">02</span>
+            <span class="feature-icon">🎵</span>
+            <h3>声音记忆</h3>
+            <p>收藏音乐、语音和那些熟悉的声音。</p>
+            <span class="feature-action">去听听 →</span>
+        </a>
+
+        <a class="feature-card" href="#wishWall">
+            <span class="feature-number">03</span>
+            <span class="feature-icon">🌟</span>
+            <h3>新年愿望墙</h3>
+            <p>写下愿望，记录每一次小小的进步。</p>
+            <span class="feature-action">即将开启 →</span>
+        </a>
+
+        <a class="feature-card" href="#newYearGames">
+            <span class="feature-number">04</span>
+            <span class="feature-icon">🎁</span>
+            <h3>趣味新年互动</h3>
+            <p>抽签祝福、回忆问答，发现意外惊喜。</p>
+            <span class="feature-action">即将开启 →</span>
+        </a>
+
+        <a class="feature-card" href="#friendWall">
+            <span class="feature-number">05</span>
+            <span class="feature-icon">🗨️</span>
+            <h3>好友祝福墙</h3>
+            <p>邀请朋友一起留下新年的话语。</p>
+            <span class="feature-action">即将开启 →</span>
+        </a>
+
+        <a class="feature-card" href="#shareCenter">
+            <span class="feature-number">06</span>
+            <span class="feature-icon">✨</span>
+            <h3>分享与个性化</h3>
+            <p>制作专属纪念图片，分享这份时间胶囊。</p>
+            <span class="feature-action">即将开启 →</span>
+        </a>
+
+    </div>
+
+    <a class="photo-wall-shortcut" href="#photoWall">
+        📷 另外，去看看我的年度照片墙 →
+    </a>
+
+</section>
+
+<!-- 2026个人年度生活档案 -->
+<section class="memories-section" id="memories">
+
+    <p class="section-subtitle">A YEAR WORTH REMEMBERING</p>
+
+    <h2>MY 2026</h2>
+
+    <p class="section-description">
+        这一年，我这样生活。
+    </p>
+
+    <!-- 年度数据 -->
+    <div class="year-statistics">
+
+        <div class="stat-card">
+            <span id="totalRecords">0</span>
+            <small>年度记录</small>
+        </div>
+
+        <div class="stat-card">
+            <span id="totalBooks">0</span>
+            <small>读过的书</small>
+        </div>
+
+        <div class="stat-card">
+            <span id="totalMovies">0</span>
+            <small>看过的电影</small>
+        </div>
+
+        <div class="stat-card">
+            <span id="totalPlaces">0</span>
+            <small>去过的地方</small>
+        </div>
+
+    </div>
+
+    <!-- 添加记录 -->
+    <div class="memory-editor">
+
+        <h3>收藏一段生活</h3>
+
+        <label for="memoryCategory">选择记录分类</label>
+
+        <select id="memoryCategory">
+            <option value="books">📚 读过的书</option>
+            <option value="movies">🎬 看过的电影</option>
+            <option value="shows">📺 剧和综艺</option>
+            <option value="music">🎵 听过的音乐</option>
+            <option value="games">🎮 玩过的游戏</option>
+            <option value="events">🎭 演出与展览</option>
+            <option value="places">✈️ 去过的地方</option>
+            <option value="food">🍜 吃过的美食</option>
+            <option value="photos">📷 拍过的照片</option>
+            <option value="habits">🌱 坚持过的小事</option>
+            <option value="skills">💡 学会的技能</option>
+            <option value="people">🤝 认识的人</option>
+            <option value="moments">✨ 难忘的瞬间</option>
+            <option value="review">📝 年度评价</option>
+            <option value="other">🌈 其他记录</option>
+        </select>
+
+        <div id="memoryFields"></div>
+
+        <input type="hidden" id="editingMemoryId">
+
+        <button type="button" id="saveMemoryButton"
+                onclick="saveMemory()">
+            + 收藏这段回忆
+        </button>
+
+        <button type="button" id="cancelEditButton"
+                onclick="cancelMemoryEdit()" hidden>
+            取消修改
+        </button>
+
+        <p id="memoryMessage"></p>
+
+    </div>
+
+    <!-- 回忆列表 -->
+    <div class="memory-list">
+
+        <h3>我的年度收藏</h3>
+
+        <div id="memoryFilters">
+            <button type="button" onclick="filterMemories('all')">
+                全部
+            </button>
+        </div>
+
+        <div id="memoryList"></div>
+
+    </div>
+
+</section>
+<!-- 2026 年度成绩单 -->
+<section class="annual-report-section" id="annualReport">
+
+    <p class="section-subtitle">MY YEAR IN REVIEW</p>
+
+    <h2>2026 · 年度成绩单</h2>
+
+    <p class="annual-report-description">
+        每一条记录，都是认真生活过的证明。
+    </p>
+
+    <div class="report-cover">
+        <span class="report-year">2026</span>
+        <h3>这一年，我这样生活。</h3>
+        <p>把平凡的日子，过成值得收藏的回忆。</p>
+    </div>
+
+    <div class="report-statistics" id="reportStatistics"></div>
+
+    <div class="report-highlights" id="reportHighlights"></div>
+
+    <div class="report-review" id="reportReview"></div>
+
+    <p class="report-ending">
+        谢谢这一年的自己。愿下一年的故事，也同样精彩。
+    </p>
+
+    <button type="button" id="printAnnualReport">
+        ✨ 保存我的年度成绩单
+    </button>
+
+    <p class="report-tip">
+        点击按钮后，在打印窗口选择“另存为 PDF”，即可保存年度成绩单。
+    </p>
+
+</section>
+<!-- 2026 年度照片墙 -->
+<section class="photo-wall-section" id="photoWall">
+
+    <p class="section-subtitle">MOMENTS IN PHOTOGRAPHS</p>
+    <h2>MY PHOTO WALL</h2>
+    <p class="photo-wall-description">
+        有些瞬间，值得被好好收藏。
+    </p>
+
+    <!-- 添加照片 -->
+    <div class="photo-editor">
+        <h3 id="photoEditorTitle">收藏一张照片</h3>
+
+        <form id="photoForm">
+            <label for="photoFile">选择照片</label>
+            <input
+                type="file"
+                id="photoFile"
+                accept="image/*"
+            >
+
+            <img id="photoPreview" alt="照片预览" hidden>
+
+            <label for="photoTitle">照片标题</label>
+            <input
+                type="text"
+                id="photoTitle"
+                placeholder="给这张照片起个名字"
+                required
+            >
+
+            <label for="photoDate">拍摄日期</label>
+            <input type="date" id="photoDate">
+
+            <label for="photoStory">照片背后的故事</label>
+            <textarea
+                id="photoStory"
+                rows="3"
+                placeholder="记录下拍摄这张照片时的故事……"
+            ></textarea>
+
+            <input type="hidden" id="editingPhotoId">
+
+            <button type="submit" id="savePhotoButton">
+                + 收藏这张照片
+            </button>
+
+            <button type="button" id="cancelPhotoEdit" hidden>
+                取消修改
+            </button>
+
+            <p id="photoMessage"></p>
+        </form>
+    </div>
+
+    <!-- 照片展示区域 -->
+    <div class="photo-gallery" id="photoGallery">
+        <p class="photo-empty">
+            这里还没有照片，收藏你的第一个瞬间吧。
+        </p>
+    </div>
+    <!-- 照片放大预览窗口 -->
+<div class="photo-lightbox" id="photoLightbox" hidden>
+    <div class="photo-lightbox-content">
+
+        <button
+            type="button"
+            class="photo-lightbox-close"
+            id="closePhotoLightbox"
+            aria-label="关闭照片预览"
+        >×</button>
+
+        <img id="lightboxImage" src="" alt="放大查看的照片">
+
+        <div class="photo-lightbox-info">
+            <h3 id="lightboxTitle"></h3>
+            <p id="lightboxDate"></p>
+            <p id="lightboxStory"></p>
+        </div>
+
+    </div>
+</div>
+
+</section>
+<!-- 以下为后续功能的开发位置 -->
+
+<section class="future-section sound-memory-section" id="soundMemory">
+    <p class="sound-eyebrow">SOUNDS WORTH KEEPING</p>
+    <h2>🎵 声音记忆</h2>
+    <p class="sound-intro">有些声音不必很特别，只要再次听见，就能想起那一天。</p>
+
+    <form class="sound-editor" id="soundMemoryForm">
+        <h3 id="soundFormHeading">收藏一段声音</h3>
+        <label for="soundTitle">给这段声音起个名字</label>
+        <input id="soundTitle" name="title" type="text" maxlength="80" placeholder="例如：冬天晚上的一段语音" required>
+        <label for="soundDate">日期</label>
+        <input id="soundDate" name="date" type="date">
+        <label for="soundStory">这段声音背后的故事</label>
+        <textarea id="soundStory" name="story" rows="3" maxlength="1000" placeholder="当时发生了什么？为什么想把它留下来？"></textarea>
+        <label for="soundFile">选择音频文件</label>
+        <input id="soundFile" name="audio" type="file" accept="audio/*" required>
+        <small class="sound-file-hint">支持常见音频格式。建议单个文件不超过 50 MB；音频保存在当前浏览器中。</small>
+        <div class="sound-form-actions">
+            <button type="submit" id="saveSoundButton">＋ 收藏这段声音</button>
+            <button type="button" id="cancelSoundEdit" hidden>取消修改</button>
+        </div>
+        <p id="soundMemoryMessage" class="sound-message" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="sound-library-heading">
+        <h3>我的声音收藏</h3>
+        <span id="soundMemoryCount">0 段声音</span>
+    </div>
+    <div id="soundMemoryList" class="sound-memory-list" aria-live="polite">
+        <p class="sound-empty">正在打开声音档案……</p>
+    </div>
+    <div class="sound-backup-tools">
+        <button type="button" id="exportSoundBackup">导出声音备份（含音频）</button>
+        <label for="importSoundBackup" class="sound-import-label">导入声音备份</label>
+        <input type="file" id="importSoundBackup" accept=".json,application/json" hidden>
+        <small>备份会包含音频文件，文件较大时导出和导入可能需要一点时间。导入采用合并方式，不会覆盖已有声音。</small>
+    </div>
+    <p class="sound-storage-note">声音只保存在这台设备、这个浏览器中。清理浏览器数据前，请先导出备份；更换设备后可通过备份迁移。</p>
+</section>
+
+<section class="wish-wall-section" id="wishWall">
+    <p class="section-subtitle">A WALL OF LITTLE DREAMS</p>
+    <h2>🌟 2027 · 新年愿望墙</h2>
+    <p class="wish-wall-intro">把想实现的愿望写下来。每一个小小的开始，都值得被认真对待。</p>
+
+    <div class="wish-editor">
+        <h3 id="wishFormTitle">写下一件想实现的事</h3>
+        <form id="wishForm">
+            <label for="wishText">我的愿望</label>
+            <textarea id="wishText" rows="3" maxlength="300"
+                placeholder="例如：读完一本一直想读的书……" required></textarea>
+            <label for="wishDate">希望完成的日期（可选）</label>
+            <input type="date" id="wishDate">
+            <input type="hidden" id="editingWishId">
+            <div class="wish-form-actions">
+                <button type="submit" id="saveWishButton">＋ 收藏这份愿望</button>
+                <button type="button" id="cancelWishEdit" hidden>取消修改</button>
+            </div>
+            <p id="wishMessage" role="status" aria-live="polite"></p>
+        </form>
+    </div>
+
+    <div class="wish-list-area">
+        <div class="wish-list-heading">
+            <h3>我的愿望清单</h3>
+            <span id="wishCount">0 份愿望</span>
+        </div>
+        <div class="wish-filters" aria-label="愿望筛选">
+            <button type="button" class="active" data-wish-filter="all">全部</button>
+            <button type="button" data-wish-filter="active">进行中</button>
+            <button type="button" data-wish-filter="done">已完成</button>
+        </div>
+        <div id="wishList" class="wish-list">
+            <p class="wish-empty">还没有写下愿望。给新的一年一个小小的开始吧。</p>
+        </div>
+        <div class="wish-backup-actions">
+            <button type="button" id="exportWishData">导出愿望与信件备份</button>
+            <label class="wish-import-label" for="importWishData">导入备份</label>
+            <input type="file" id="importWishData" accept="application/json,.json">
+        </div>
+        <p class="wish-storage-note">内容保存在当前浏览器中。更换浏览器或设备前，请先导出备份。</p>
+    </div>
+
+    <div class="future-letter">
+        <p class="section-subtitle">A LETTER TO MY FUTURE SELF</p>
+        <h3>💌 给未来的自己写一封信</h3>
+        <p>写下此刻的想法，设定一个日期，让未来的自己来打开。</p>
+        <form id="futureLetterForm">
+            <label for="letterText">这封信想说些什么？</label>
+            <textarea id="letterText" rows="6" maxlength="5000"
+                placeholder="你好，未来的我……"></textarea>
+            <label for="letterUnlockDate">希望在什么时候打开？</label>
+            <input type="date" id="letterUnlockDate" required>
+            <button type="submit" id="saveFutureLetter">封存这封信</button>
+            <p id="letterMessage" role="status" aria-live="polite"></p>
+        </form>
+        <div id="futureLetterStatus" class="future-letter-status">
+            还没有封存信件。
+        </div>
+        <div id="unlockedLetter" class="unlocked-letter" hidden></div>
+    </div>
+</section>
+
+<section class="games-section" id="newYearGames">
+    <p class="section-subtitle">A LITTLE PLAY & A LITTLE REFLECTION</p>
+    <h2>🎁 趣味新年互动</h2>
+    <p class="games-intro">抽一份祝福，也给过去的一年留几个问题。所有回答只保存在当前浏览器。</p>
+
+    <div class="game-card blessing-game">
+        <p class="game-eyebrow">01 / A WISH FOR YOU</p>
+        <h3>新年祝福抽签</h3>
+        <p class="game-description">让今天的你，收到一份随机的小小祝福。</p>
+        <div class="blessing-ticket" aria-live="polite">
+            <span class="ticket-star">✳</span>
+            <p id="gameBlessing">点击下面的按钮，抽取一份祝福。</p>
+            <span class="ticket-star">✳</span>
+        </div>
+        <div class="game-actions">
+            <button type="button" id="drawBlessingButton">抽取一份祝福</button>
+            <button type="button" id="copyBlessingButton" class="secondary-game-button">复制祝福</button>
+        </div>
+        <p id="blessingGameMessage" class="game-message" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="game-card memory-qa-game">
+        <p class="game-eyebrow">02 / LETTERS FROM 2026</p>
+        <h3>2026 记忆问答</h3>
+        <p class="game-description">不必写得完整。一个名字、一句话，或者一个画面都可以。</p>
+        <div class="question-panel">
+            <span id="memoryQuestionNumber" class="question-number">QUESTION 01</span>
+            <p id="memoryQuestion">今年，有哪个瞬间让你觉得“这一天真好”？</p>
+        </div>
+        <label for="memoryAnswer">我的回答</label>
+        <textarea id="memoryAnswer" rows="4" maxlength="1500"
+            placeholder="把想到的事情写在这里……"></textarea>
+        <div class="game-actions">
+            <button type="button" id="saveMemoryAnswerButton">保存这段回忆</button>
+            <button type="button" id="nextMemoryQuestionButton" class="secondary-game-button">换一个问题</button>
+        </div>
+        <p id="memoryAnswerMessage" class="game-message" role="status" aria-live="polite"></p>
+        <div class="saved-answers">
+            <div class="saved-answers-heading">
+                <h4>我留下的回答</h4>
+                <span id="savedAnswerCount">0 条</span>
+            </div>
+            <div id="savedMemoryAnswers">
+                <p class="game-empty">还没有保存回答。慢慢想，不着急。</p>
+            </div>
+            <button type="button" id="exportMemoryAnswersButton" class="secondary-game-button">导出我的问答备份</button>
+        </div>
+        <p class="game-storage-note">问答内容保存在这台设备、这个浏览器中。清理浏览器数据或更换设备前，请先导出备份。</p>
+    </div>
+</section>
+
+<section class="friend-wall-section" id="friendWall">
+    <p class="friend-wall-kicker">A LITTLE NOTE FROM YOU</p>
+    <h2>🗨️ 好友祝福墙</h2>
+    <p class="friend-wall-intro">把想说的话留在这里，让新的一年从祝福开始。</p>
+
+    <form class="friend-wish-form" id="friendWishForm">
+        <label for="friendNickname">你的昵称</label>
+        <input id="friendNickname" name="nickname" type="text" maxlength="30" placeholder="怎么称呼你？" required>
+
+        <label for="friendWish">写下一句祝福</label>
+        <textarea id="friendWish" name="wish" rows="4" maxlength="500" placeholder="愿新的一年……" required></textarea>
+        <div class="friend-form-bottom">
+            <small><span id="friendWishCount">0</span>/200</small>
+            <button type="submit" id="postFriendWishButton">贴上祝福 ✨</button>
+        </div>
+        <p class="friend-wall-message" id="friendWallMessage" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="friend-wall-heading">
+        <h3>来自朋友的小纸条</h3>
+        <span id="friendWishTotal">0 条祝福</span>
+    </div>
+    <div class="friend-wish-list" id="friendWishList" aria-live="polite"></div>
+    <p class="friend-wall-local-note">
+    祝福墙已接入云端。你和朋友留下的小纸条，可以在不同设备上共同查看。
+</p>
+</section>
+
+<section class="future-section share-center-section" id="shareCenter">
+    <p class="share-eyebrow">KEEP THE MOMENTS · SHARE THE STORY</p>
+    <h2>✨ 分享与个性化</h2>
+    <p class="share-intro">把这一年的故事整理好，留给未来，也分享给想念的人。</p>
+
+    <div class="share-grid">
+        <article class="share-card share-backup-card">
+            <span class="share-card-number">01 / BACKUP</span>
+            <h3>给回忆一份备份</h3>
+            <p>将年度记录、愿望、未来的信、记忆问答和好友祝福打包成一个 JSON 文件。</p>
+            <button type="button" id="exportCapsuleBackup">下载完整数据备份</button>
+            <label class="share-import-label" for="importCapsuleBackup">从备份恢复数据</label>
+            <input type="file" id="importCapsuleBackup" accept=".json,application/json" hidden>
+            <small>导入采用合并方式，已有记录不会被整包覆盖。</small>
+        </article>
+
+        <article class="share-card share-link-card">
+            <span class="share-card-number">02 / SHARE</span>
+            <h3>把网页分享出去</h3>
+            <p>复制当前网页地址，发送给朋友，让他们打开这份时间胶囊。</p>
+            <div class="share-url-row">
+                <input id="capsuleShareUrl" type="text" readonly aria-label="当前网页分享地址">
+                <button type="button" id="copyCapsuleLink">复制链接</button>
+            </div>
+            <p class="share-link-message" id="shareCenterMessage" role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="share-card share-guide-card">
+            <span class="share-card-number">03 / A LITTLE GUIDE</span>
+            <h3>分享前，请留意</h3>
+            <ul>
+                <li>复制链接只分享网页地址，不会自动上传你的个人记录。</li>
+                <li>本地记录只保存在当前浏览器；朋友在其他设备看不到你的本地数据。</li>
+                <li>照片墙使用单独的浏览器存储，本次 JSON 备份暂不包含照片原文件。</li>
+                <li>备份可能包含私人文字，发送给别人前请先检查内容。</li>
+            </ul>
+        </article>
+    </div>
+    <p class="share-footer-note">A small collection of moments, made to be kept.</p>
+</section>
+
+<footer>
+    MADE WITH LOVE · 2026
+</footer>
+
+    </main>
+
+    
+    <script src="js/countdown.js"></script>
+    <script src="js/music-player.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/memories.js"></script>
+    <script src="js/photo-wall.js"></script>
+    <script src="js/annual-report.js"></script>
+    <script src="js/wish-wall.js"></script>
+    <script src="js/new-year-games.js"></script>
+    <script src="js/friend-wall.js"></script>
+    <script src="js/sound-memory.js"></script>
+    <script src="js/share-center.js"></script>
+    <!-- 根据北京时间自动切换 2027 杂志主题 -->
+    <script src="js/year-transition.js"></script>
+
+</body>
+</html>
