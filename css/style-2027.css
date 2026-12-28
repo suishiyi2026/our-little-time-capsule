@@ -1,0 +1,594 @@
+/* =========================================================
+   2027 · 手绘 × 新年杂志主题
+   仅在 body 获得 .new-year-2027 时生效，不覆盖 2026 星空主题
+========================================================= */
+
+body.new-year-2027 {
+    --paper: #fbf4e8;
+    --paper-deep: #f1e4d1;
+    --ink: #493d34;
+    --muted: #867365;
+    --orange: #d96f4d;
+    --yellow: #e7b95f;
+    --green: #73866b;
+    min-height: 100vh;
+    display: block;
+    padding: 42px 0 30px;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at 8% 8%, rgba(231,185,95,.20) 0 2px, transparent 3px),
+        radial-gradient(circle at 92% 18%, rgba(217,111,77,.15) 0 3px, transparent 4px),
+        repeating-linear-gradient(0deg, rgba(110,85,55,.018) 0 1px, transparent 1px 5px),
+        var(--paper);
+    background-attachment: fixed;
+    transition: background-color 1.2s ease, color 1.2s ease;
+}
+
+body.new-year-2027 .stars {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+body.new-year-2027 .container {
+    width: min(1100px, 92%);
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 0 50px;
+    text-align: left;
+    animation: magazineEnter 1s both;
+}
+
+@keyframes magazineEnter {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* 顶部封面区 */
+body.new-year-2027 .container > .subtitle {
+    display: inline-block;
+    margin: 0 0 24px;
+    padding: 8px 13px;
+    color: var(--orange);
+    background: #f4dfc9;
+    border: 1px solid #e8c8a8;
+    border-radius: 3px 12px 3px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+body.new-year-2027 .container > h1 {
+    max-width: 900px;
+    margin: 0;
+    color: var(--orange);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(64px, 12vw, 132px);
+    line-height: .92;
+    letter-spacing: -5px;
+    text-shadow: 3px 4px 0 rgba(231,185,95,.28);
+}
+
+body.new-year-2027 .container > .description {
+    max-width: 620px;
+    margin: 25px 0 35px;
+    color: var(--muted);
+    font-size: clamp(16px, 2vw, 20px);
+    line-height: 1.9;
+}
+
+body.new-year-2027 .countdown {
+    justify-content: flex-start;
+    gap: 13px;
+    margin: 25px 0;
+}
+
+body.new-year-2027 .time-box {
+    width: 112px;
+    padding: 17px 10px;
+    color: var(--ink);
+    background: rgba(255,255,255,.62);
+    border: 1px solid #e6d4bd;
+    border-radius: 4px 16px 4px 16px;
+    box-shadow: 4px 5px 0 rgba(114,91,66,.07);
+    backdrop-filter: none;
+}
+
+body.new-year-2027 .time-box span {
+    color: var(--orange);
+    font-family: Georgia, serif;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+body.new-year-2027 .time-box small,
+body.new-year-2027 #message {
+    color: var(--muted);
+}
+
+body.new-year-2027 #message {
+    margin: 22px 0;
+    line-height: 1.8;
+}
+
+/* 按钮与音乐 */
+body.new-year-2027 .container > button,
+body.new-year-2027 button {
+    color: var(--ink);
+    background: #f4dfb5;
+    border: 1px solid #d9b66f;
+    border-radius: 4px 18px 4px 18px;
+    box-shadow: 3px 4px 0 rgba(114,91,66,.08);
+}
+
+body.new-year-2027 .container > button:hover,
+body.new-year-2027 button:hover {
+    color: white;
+    background: var(--orange);
+    border-color: var(--orange);
+}
+
+body.new-year-2027 .music-player,
+body.new-year-2027 .capsule-navigation,
+body.new-year-2027 .memories-section,
+body.new-year-2027 .annual-report-section,
+body.new-year-2027 .photo-wall-section,
+body.new-year-2027 .future-section {
+    color: var(--ink);
+    background: rgba(255,252,246,.78);
+    border: 1px solid #e7d7c3;
+    border-radius: 5px 22px 5px 22px;
+    box-shadow: 7px 8px 0 rgba(114,91,66,.055);
+}
+
+body.new-year-2027 .music-player {
+    max-width: 650px;
+    margin: 30px 0 35px;
+    padding: 25px;
+}
+
+body.new-year-2027 .music-player h2,
+body.new-year-2027 .music-track-title,
+body.new-year-2027 .music-track-note,
+body.new-year-2027 .music-status,
+body.new-year-2027 .music-volume-label {
+    color: var(--ink);
+}
+
+/* 杂志式栏目标题 */
+body.new-year-2027 .section-subtitle {
+    color: var(--orange);
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+body.new-year-2027 .capsule-navigation,
+body.new-year-2027 .memories-section,
+body.new-year-2027 .annual-report-section,
+body.new-year-2027 .photo-wall-section,
+body.new-year-2027 .future-section {
+    margin-top: 48px;
+    margin-bottom: 48px;
+    padding: clamp(22px, 4vw, 42px);
+}
+
+body.new-year-2027 .capsule-navigation h2,
+body.new-year-2027 .memories-section h2,
+body.new-year-2027 .annual-report-section h2,
+body.new-year-2027 .photo-wall-section h2,
+body.new-year-2027 .future-section h2 {
+    color: var(--ink);
+    font-family: Georgia, "Noto Serif SC", serif;
+    letter-spacing: 1px;
+}
+
+body.new-year-2027 .navigation-description,
+body.new-year-2027 .section-description,
+body.new-year-2027 .annual-report-description,
+body.new-year-2027 .photo-wall-description {
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+body.new-year-2027 .feature-card {
+    color: var(--ink);
+    background: #fffaf1;
+    border: 1px solid #e8d7bf;
+    border-radius: 4px 18px 4px 18px;
+    box-shadow: 3px 4px 0 rgba(114,91,66,.06);
+}
+
+body.new-year-2027 .feature-card:nth-child(3n + 1) { transform: rotate(-.35deg); }
+body.new-year-2027 .feature-card:nth-child(3n + 2) { transform: rotate(.3deg); }
+body.new-year-2027 .feature-card:hover { transform: translateY(-5px) rotate(0); }
+body.new-year-2027 .feature-number,
+body.new-year-2027 .feature-action { color: var(--orange); }
+body.new-year-2027 .feature-card h3 { color: var(--ink); }
+body.new-year-2027 .feature-card p { color: var(--muted); }
+
+body.new-year-2027 .stat-card,
+body.new-year-2027 .memory-editor,
+body.new-year-2027 .memory-card,
+body.new-year-2027 .report-cover,
+body.new-year-2027 .report-statistics > *,
+body.new-year-2027 .report-highlights > *,
+body.new-year-2027 .report-review {
+    color: var(--ink);
+    background: #fffaf1;
+    border-color: #e8d7bf;
+}
+
+body.new-year-2027 .stat-card span,
+body.new-year-2027 .memory-card h3,
+body.new-year-2027 .memory-editor h3,
+body.new-year-2027 .memory-list h3 {
+    color: var(--orange);
+}
+
+body.new-year-2027 .stat-card small,
+body.new-year-2027 .memory-card p {
+    color: var(--muted);
+}
+
+body.new-year-2027 .memory-editor label,
+body.new-year-2027 .memory-editor select,
+body.new-year-2027 .memory-editor textarea {
+    color: var(--ink);
+}
+
+body.new-year-2027 .memory-editor select,
+body.new-year-2027 .memory-editor textarea,
+body.new-year-2027 .photo-editor input,
+body.new-year-2027 .photo-editor textarea {
+    background: #fffdf8;
+    border: 1px solid #dfcdb5;
+}
+
+body.new-year-2027 .memory-editor textarea::placeholder {
+    color: #a99a89;
+}
+
+body.new-year-2027 .memory-card {
+    border-left-color: var(--yellow);
+}
+
+body.new-year-2027 .photo-wall-shortcut {
+    color: var(--orange);
+    border-color: #dfc29a;
+}
+
+body.new-year-2027 footer {
+    color: var(--muted);
+    text-align: center;
+}
+
+body.new-year-2027 .future-section p { color: var(--muted); }
+body.new-year-2027 #blessing { color: var(--orange); }
+
+/* 减少动态效果偏好 */
+@media (prefers-reduced-motion: reduce) {
+    body.new-year-2027 *,
+    body.new-year-2027 *::before,
+    body.new-year-2027 *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* =========================================================
+   第二版：更完整的杂志封面布局 + CSS 手绘感插画
+   不增加图片依赖，手机端自动收起装饰插画
+========================================================= */
+body.new-year-2027 .container {
+    position: relative;
+    isolation: isolate;
+}
+
+/* 右侧双语烟花祝福舞台 */
+body.new-year-2027 .blessing-fireworks {
+    position: absolute;
+    z-index: 0;
+    top: 72px;
+    right: 1%;
+    width: min(39%, 420px);
+    height: 390px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.firework-burst {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    animation: fireworkStage 3.5s ease-out both;
+}
+
+.firework-message {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: max-content;
+    max-width: 260px;
+    color: var(--orange);
+    font-family: Georgia, "Noto Serif SC", serif;
+    font-size: clamp(17px, 2vw, 25px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 1px 2px 0 rgba(231,185,95,.24);
+    white-space: nowrap;
+    transform: translate(-50%, -50%) scale(.35) rotate(-5deg);
+    animation: blessingBloom 3.5s cubic-bezier(.16,.8,.25,1) both;
+}
+
+.firework-message small {
+    display: block;
+    margin-top: 5px;
+    color: var(--green);
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.firework-particle {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--particle-color, var(--yellow));
+    box-shadow: 0 0 9px rgba(231,185,95,.45);
+    animation: particleBurst 1.45s cubic-bezier(.12,.65,.25,1) both;
+}
+
+@keyframes particleBurst {
+    0% { opacity: 0; transform: translate(0,0) scale(.2); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.65); }
+}
+
+@keyframes blessingBloom {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(.35) rotate(-8deg); filter: blur(5px); }
+    18% { opacity: 1; transform: translate(-50%, -50%) scale(1.08) rotate(2deg); filter: blur(0); }
+    28%, 72% { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+    100% { opacity: 0; transform: translate(-50%, -65%) scale(.88) rotate(4deg); filter: blur(2px); }
+}
+
+@keyframes fireworkStage {
+    0%, 100% { opacity: 0; }
+    15%, 75% { opacity: 1; }
+}
+
+body.new-year-2027 .container > h1 {
+    position: relative;
+    z-index: 1;
+    max-width: 690px;
+    font-size: clamp(58px, 8vw, 108px);
+    letter-spacing: -3px;
+    line-height: .98;
+}
+
+body.new-year-2027 .container > .description {
+    position: relative;
+    z-index: 1;
+    max-width: 590px;
+}
+
+body.new-year-2027 .countdown,
+body.new-year-2027 #message,
+body.new-year-2027 #blessing {
+    position: relative;
+    z-index: 1;
+    max-width: 660px;
+}
+
+body.new-year-2027 .time-box {
+    width: 125px;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+body.new-year-2027 .music-player {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin-top: 34px;
+    background: rgba(255,252,246,.9);
+    border-radius: 5px 24px 5px 24px;
+}
+
+body.new-year-2027 .music-player::before {
+    content: "SOUNDTRACK / 01";
+    display: block;
+    margin-bottom: 10px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+body.new-year-2027 .capsule-navigation,
+body.new-year-2027 .memories-section,
+body.new-year-2027 .annual-report-section,
+body.new-year-2027 .photo-wall-section,
+body.new-year-2027 .future-section {
+    position: relative;
+}
+
+body.new-year-2027 .capsule-navigation::before,
+body.new-year-2027 .memories-section::before,
+body.new-year-2027 .annual-report-section::before,
+body.new-year-2027 .photo-wall-section::before {
+    content: "✳";
+    position: absolute;
+    top: 18px;
+    right: 24px;
+    color: var(--orange);
+    font-size: 23px;
+    opacity: .8;
+}
+
+@media (max-width: 760px) {
+    body.new-year-2027 .blessing-fireworks {
+        top: 185px;
+        right: 0;
+        width: 44%;
+        height: 250px;
+        opacity: .85;
+    }
+    body.new-year-2027 .firework-message { font-size: 15px; }
+    body.new-year-2027 .firework-message small { font-size: 9px; letter-spacing: 1px; }
+    body.new-year-2027 .container > h1 {
+        max-width: 100%;
+        font-size: clamp(52px, 12vw, 78px);
+        letter-spacing: -2px;
+    }
+    body.new-year-2027 .time-box {
+        width: calc(50% - 8px);
+        min-height: 95px;
+    }
+    body.new-year-2027 .music-player { padding: 20px 16px; }
+}
+
+
+/* =========================================================
+   第四版：2026 回忆区统一为手绘杂志风
+   仅在 2027 主题启用；不改变数据、表单逻辑和照片内容
+========================================================= */
+
+/* 年度档案：像杂志里的生活专栏 */
+body.new-year-2027 .memories-section {
+    background: #fffaf1;
+    border: 1px solid #e7d7c3;
+    box-shadow: 7px 8px 0 rgba(114,91,66,.055);
+}
+body.new-year-2027 .memories-section h2 {
+    color: #493d34;
+}
+body.new-year-2027 .year-statistics {
+    gap: 14px;
+}
+body.new-year-2027 .stat-card {
+    background: #f7eddf;
+    border: 1px solid #ead8c0;
+    border-radius: 4px 16px 4px 16px;
+    box-shadow: 3px 4px 0 rgba(114,91,66,.045);
+}
+body.new-year-2027 .stat-card span {
+    color: #d96f4d;
+    font-family: Georgia, "Times New Roman", serif;
+}
+body.new-year-2027 .memory-editor {
+    background: #f8f0e4;
+    border: 1px dashed #d9bea0;
+    border-radius: 5px 18px 5px 18px;
+}
+body.new-year-2027 .memory-editor h3,
+body.new-year-2027 .memory-list h3 {
+    color: #b95f43;
+}
+body.new-year-2027 .memory-editor label {
+    color: #665548;
+}
+body.new-year-2027 .memory-editor select,
+body.new-year-2027 .memory-editor textarea {
+    color: #493d34;
+    background: #fffdf8;
+    border: 1px solid #dfcdb5;
+}
+body.new-year-2027 .memory-editor select:focus,
+body.new-year-2027 .memory-editor textarea:focus {
+    border-color: #d96f4d;
+    box-shadow: 0 0 0 3px rgba(217,111,77,.10);
+}
+body.new-year-2027 .memory-editor textarea::placeholder {
+    color: #aa9988;
+}
+body.new-year-2027 .memories-section button {
+    color: #694b3d;
+    background: #f5e6d0;
+    border: 1px solid #dfc29a;
+}
+body.new-year-2027 #saveMemoryButton {
+    color: #fffaf1;
+    background: #d96f4d;
+}
+body.new-year-2027 .memory-card {
+    background: #fffdf8;
+    border: 1px solid #eadcc9;
+    border-left: 4px solid #e7b95f;
+    border-radius: 4px 14px 4px 14px;
+    box-shadow: 3px 4px 0 rgba(114,91,66,.04);
+}
+body.new-year-2027 .memory-card h3 { color: #b95f43; }
+body.new-year-2027 .memory-card p { color: #78695d; }
+body.new-year-2027 #memoryMessage { color: #b95f43; }
+
+/* 年度成绩单：做成年度特刊 */
+body.new-year-2027 .annual-report-section {
+    color: #493d34;
+    background: #fffaf1;
+    border: 1px solid #e7d7c3;
+    box-shadow: 7px 8px 0 rgba(114,91,66,.055);
+}
+body.new-year-2027 .annual-report-section h2 { color: #493d34; }
+body.new-year-2027 .annual-report-description { color: #867365; }
+body.new-year-2027 .report-cover {
+    position: relative;
+    overflow: hidden;
+    color: #493d34;
+    background:
+      radial-gradient(circle at 90% 12%, rgba(231,185,95,.28), transparent 28%),
+      linear-gradient(135deg, #f7e8d4, #fffaf1 58%, #f1dfca);
+    border: 1px solid #e2c9aa;
+    border-radius: 4px 22px 4px 22px;
+    text-align: left;
+}
+body.new-year-2027 .report-cover::after {
+    content: "YEARBOOK  /  SPECIAL EDITION";
+    display: block;
+    margin-top: 28px;
+    color: #9a806b;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+body.new-year-2027 .report-year {
+    color: #d96f4d;
+    font-family: Georgia, "Times New Roman", serif;
+}
+body.new-year-2027 .report-cover h3 { color: #493d34; }
+body.new-year-2027 .report-cover p { color: #867365; }
+body.new-year-2027 .report-stat-card {
+    background: #f8efe3;
+    border: 1px solid #ead8c0;
+    border-radius: 4px 15px 4px 15px;
+}
+body.new-year-2027 .report-stat-number {
+    color: #d96f4d;
+    font-family: Georgia, "Times New Roman", serif;
+}
+body.new-year-2027 .report-stat-card small { color: #867365; }
+body.new-year-2027 .report-highlight-group {
+    background: #fffdf8;
+    border: 1px solid #eadcc9;
+    border-left: 4px solid #e7b95f;
+    border-radius: 4px 14px 4px 14px;
+}
+body.new-year-2027 .report-highlight-group h3,
+body.new-year-2027 .report-review-item strong,
+body.new-year-2027 .report-review h3 { color: #b95f43; }
+body.new-year-2027 .report-item { border-bottom-color: #eee2d2; }
+body.new-year-2027 .report-item strong { color: #493d34; }
+body.new-year-2027 .report-item p,
+body.new-year-2027 .report-empty,
+body.new-year-2027 .report-more { color: #78695d; }
+body.new-year-2027 .report-review {
+    background: #f8f0e4;
+    border: 1px dashed #d9bea0;
+}
+body.new-year-2027 .report-review-item p { color: #665548; }
+body.new-year-2027 .report-ending { color: #b95f43; }
+body.new-year-2027 .report-tip { color: #9a8877; }

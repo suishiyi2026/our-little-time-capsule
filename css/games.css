@@ -1,0 +1,175 @@
+/* 第四阶段：互动游戏样式
+   默认沿用2026星空蓝；仅 body.new-year-2027 时切换为2027暖色杂志风。
+*/
+.games-section {
+    margin: 48px 0;
+    padding: clamp(22px, 4vw, 42px);
+    color: #eaf0ff;
+    background: rgba(11, 23, 55, .88);
+    border: 1px solid rgba(150, 177, 235, .28);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+}
+.games-section h2 { color: #f4d88b; }
+.games-intro, .game-description { color: #b9c7e8; line-height: 1.8; }
+.game-card {
+    margin-top: 24px;
+    padding: clamp(18px, 3vw, 30px);
+    color: #eaf0ff;
+    background: rgba(22, 39, 82, .82);
+    border: 1px solid rgba(150, 177, 235, .25);
+    border-radius: 16px;
+}
+.game-eyebrow {
+    color: #e8c879;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+.game-card h3 { color: #fff0c5; margin: 8px 0; }
+.blessing-ticket {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 130px;
+    margin: 22px 0;
+    padding: 22px;
+    text-align: center;
+    background: rgba(8, 18, 45, .7);
+    border: 1px dashed rgba(232, 200, 121, .65);
+    border-radius: 12px;
+}
+.blessing-ticket p {
+    max-width: 620px;
+    color: #ffe7a8;
+    font-family: Georgia, "Noto Serif SC", serif;
+    font-size: clamp(18px, 2.5vw, 25px);
+    line-height: 1.8;
+}
+.ticket-star { color: #e8c879; font-size: 22px; }
+.game-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.games-section button {
+    padding: 10px 16px;
+    color: #17264b;
+    background: #e8c879;
+    border: 1px solid #e8c879;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.games-section button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.games-section .secondary-game-button {
+    color: #e9d9ae;
+    background: transparent;
+    border-color: rgba(232, 200, 121, .55);
+}
+.game-message { min-height: 1.5em; color: #e8c879; font-size: 13px; }
+.question-panel {
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(8, 18, 45, .65);
+    border-left: 4px solid #e8c879;
+    border-radius: 8px;
+}
+.question-number { color: #e8c879; font-size: 11px; letter-spacing: 2px; }
+.question-panel p {
+    margin: 10px 0 0;
+    color: #fff0c5;
+    font-family: Georgia, "Noto Serif SC", serif;
+    font-size: clamp(18px, 2.4vw, 24px);
+    line-height: 1.7;
+}
+.games-section label { display: block; margin: 12px 0 8px; color: #dce5fb; }
+.games-section textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px;
+    color: #f5f7ff;
+    background: rgba(5, 14, 37, .72);
+    border: 1px solid rgba(150, 177, 235, .4);
+    border-radius: 8px;
+    font: inherit;
+    line-height: 1.7;
+    resize: vertical;
+}
+.games-section textarea::placeholder { color: #9aaaca; }
+.saved-answers { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(150,177,235,.2); }
+.saved-answers-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.saved-answers-heading h4 { color: #fff0c5; margin: 0; }
+.saved-answers-heading span, .game-storage-note, .game-empty { color: #aebcda; font-size: 13px; }
+.saved-answer-card {
+    margin-top: 12px;
+    padding: 16px;
+    background: rgba(8, 18, 45, .55);
+    border: 1px solid rgba(150,177,235,.2);
+    border-radius: 9px;
+}
+.saved-answer-card h5 { margin: 0 0 8px; color: #e8c879; font-size: 15px; }
+.saved-answer-card p { color: #e0e7f8; white-space: pre-wrap; line-height: 1.7; }
+.saved-answer-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.saved-answer-actions button { padding: 6px 10px; font-size: 12px; }
+.game-storage-note { margin-top: 18px; line-height: 1.7; }
+
+body.new-year-2027 .games-section {
+    color: #493d34;
+    background: rgba(255,250,241,.9);
+    border: 1px solid #e7d7c3;
+    border-radius: 5px 22px 5px 22px;
+    box-shadow: 7px 8px 0 rgba(114,91,66,.055);
+}
+body.new-year-2027 .games-section h2,
+body.new-year-2027 .game-card h3,
+body.new-year-2027 .saved-answers-heading h4 { color: #493d34; }
+body.new-year-2027 .games-intro,
+body.new-year-2027 .game-description { color: #867365; }
+body.new-year-2027 .game-card {
+    color: #493d34;
+    background: #fffdf8;
+    border: 1px solid #ead8c0;
+    border-radius: 4px 18px 4px 18px;
+}
+body.new-year-2027 .game-eyebrow,
+body.new-year-2027 .ticket-star,
+body.new-year-2027 .question-number { color: #73866b; }
+body.new-year-2027 .blessing-ticket,
+body.new-year-2027 .question-panel {
+    background: #f8efe3;
+    border-color: #dfc29a;
+}
+body.new-year-2027 .blessing-ticket p,
+body.new-year-2027 .question-panel p { color: #b95f43; }
+body.new-year-2027 .games-section button {
+    color: #fffaf1;
+    background: #d96f4d;
+    border-color: #d96f4d;
+    box-shadow: none;
+}
+body.new-year-2027 .games-section .secondary-game-button {
+    color: #9c563f;
+    background: #f7eddf;
+    border-color: #dfcdb5;
+}
+body.new-year-2027 .games-section label { color: #665548; }
+body.new-year-2027 .games-section textarea {
+    color: #493d34;
+    background: #fffdf8;
+    border: 1px solid #dfcdb5;
+}
+body.new-year-2027 .games-section textarea::placeholder { color: #aa9988; }
+body.new-year-2027 .game-message,
+body.new-year-2027 .saved-answer-card h5 { color: #b95f43; }
+body.new-year-2027 .saved-answers { border-top-color: #eadcc9; }
+body.new-year-2027 .saved-answer-card {
+    background: #fffaf1;
+    border-color: #eadcc9;
+}
+body.new-year-2027 .saved-answer-card p { color: #665548; }
+body.new-year-2027 .saved-answers-heading span,
+body.new-year-2027 .game-storage-note,
+body.new-year-2027 .game-empty { color: #867365; }
+
+@media (max-width: 600px) {
+    .games-section { padding: 20px 16px; }
+    .game-actions button { flex: 1 1 auto; }
+    .blessing-ticket { min-height: 110px; padding: 16px 10px; }
+}

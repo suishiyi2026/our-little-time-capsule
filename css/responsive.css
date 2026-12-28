@@ -1,0 +1,91 @@
+
+/* 手机屏幕适配 */
+@media (max-width: 600px) {
+
+    .container {
+        width: 94%;
+        padding: 35px 12px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 3px;
+        margin-bottom: 24px;
+    }
+
+    h1 {
+        font-size: 42px;
+        letter-spacing: 2px;
+    }
+
+    .description {
+        font-size: 15px;
+        margin-bottom: 38px;
+    }
+
+    .countdown {
+        gap: 10px;
+    }
+
+    .time-box {
+        width: calc(50% - 10px);
+        padding: 18px 8px;
+    }
+
+    .time-box span {
+        font-size: 32px;
+    }
+
+    button {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+
+    footer {
+        margin-top: 55px;
+    }
+}
+/* =================================
+   六大功能入口：手机适配
+================================= */
+
+@media (max-width: 600px) {
+
+    .capsule-navigation {
+        margin: 60px auto 45px;
+        padding: 30px 16px;
+    }
+
+    .capsule-navigation h2 {
+        font-size: 27px;
+        letter-spacing: 2px;
+    }
+
+    .navigation-description {
+        font-size: 13px;
+        margin-bottom: 25px;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .feature-card {
+        min-height: 175px;
+        padding: 20px;
+    }
+
+    .feature-card h3 {
+        font-size: 17px;
+    }
+
+    .photo-wall-shortcut {
+        font-size: 13px;
+        padding: 11px 16px;
+    }
+
+    .future-section {
+        padding: 32px 18px;
+    }
+}

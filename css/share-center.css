@@ -1,0 +1,160 @@
+/* 第六阶段：分享中心 */
+.share-center-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.share-center-section .share-eyebrow,
+.share-card-number {
+    font-size: .72rem;
+    letter-spacing: .14em;
+    font-weight: 700;
+    opacity: .72;
+}
+
+.share-intro {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    line-height: 1.8;
+}
+
+.share-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 26px;
+    text-align: left;
+}
+
+.share-card {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid rgba(212, 175, 55, .35);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .055);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+}
+
+.share-card h3 {
+    margin: 12px 0 10px;
+}
+
+.share-card p,
+.share-card li,
+.share-card small {
+    line-height: 1.75;
+}
+
+.share-card button,
+.share-import-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 8px 4px 0;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    font: inherit;
+    text-decoration: none;
+}
+
+.share-import-label {
+    border: 1px solid currentColor;
+    background: transparent;
+}
+
+.share-card small {
+    display: block;
+    margin-top: 10px;
+    opacity: .75;
+}
+
+.share-url-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.share-url-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(150, 150, 150, .45);
+    background: rgba(255, 255, 255, .08);
+    color: inherit;
+}
+
+.share-url-row button {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.share-card ul {
+    padding-left: 1.2em;
+    margin-bottom: 0;
+}
+
+.share-link-message {
+    min-height: 1.5em;
+    margin-top: 10px;
+    font-size: .9rem;
+}
+
+.share-link-message.is-error {
+    color: #d97757;
+}
+
+.share-footer-note {
+    margin-top: 26px;
+    font-size: .78rem;
+    letter-spacing: .1em;
+    opacity: .65;
+    text-align: center;
+}
+
+/* 2027 杂志主题：仅作用于新年主题，不影响 2026 星夜页面 */
+body.new-year-2027 .share-card {
+    background: rgba(255, 255, 255, .72);
+    border-color: rgba(180, 126, 73, .28);
+    box-shadow: 0 12px 28px rgba(117, 76, 45, .07);
+}
+
+body.new-year-2027 .share-card-number {
+    color: #a66b43;
+}
+
+body.new-year-2027 .share-card button,
+body.new-year-2027 .share-import-label {
+    background: #b96e4c;
+    color: #fffaf2;
+}
+
+body.new-year-2027 .share-import-label {
+    background: transparent;
+    color: #9b5d42;
+}
+
+body.new-year-2027 .share-url-row input {
+    background: #fffdf7;
+    color: #49382e;
+    border-color: #ddc9b4;
+}
+
+@media (max-width: 700px) {
+    .share-grid {
+        grid-template-columns: 1fr;
+    }
+    .share-card {
+        padding: 20px;
+    }
+    .share-url-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .share-url-row button {
+        width: 100%;
+    }
+}

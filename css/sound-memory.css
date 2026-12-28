@@ -1,0 +1,49 @@
+/* 声音记忆：2026 星空底色，2027 自动切换为暖色杂志风 */
+.sound-memory-section { text-align: left; }
+.sound-memory-section > h2, .sound-memory-section > .sound-intro,
+.sound-memory-section > .sound-eyebrow { text-align: center; }
+.sound-eyebrow { color: #c5ae78; font-size: 11px; letter-spacing: 3px; font-weight: 700; }
+.sound-memory-section > h2 { margin: 10px 0 12px; }
+.sound-intro { margin: 0 auto 30px; max-width: 620px; }
+.sound-editor { max-width: 720px; margin: 0 auto; padding: 26px; text-align: left; background: rgba(255,255,255,.045); border: 1px solid rgba(220,195,130,.2); border-radius: 15px; }
+.sound-editor h3, .sound-library-heading h3 { color: #e8d39b; margin: 0 0 18px; }
+.sound-editor label { display:block; margin: 14px 0 7px; color:#d8d9e8; font-size:14px; }
+.sound-editor input:not([type=file]), .sound-editor textarea { width:100%; padding:12px; color:#f5f0df; background:rgba(5,15,45,.8); border:1px solid rgba(220,195,130,.3); border-radius:9px; font:inherit; }
+.sound-editor input[type=file] { display:block; width:100%; margin:8px 0; color:#cbd0e1; }
+.sound-editor textarea { resize:vertical; min-height:80px; }
+.sound-editor input:focus, .sound-editor textarea:focus { outline:2px solid rgba(216,189,124,.35); border-color:#d8bd7c; }
+.sound-file-hint, .sound-backup-tools small { display:block; color:#aebbd3; font-size:12px; line-height:1.7; margin-top:8px; }
+.sound-form-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.sound-form-actions button, .sound-backup-tools button, .sound-import-label, .sound-card-actions button { padding:10px 17px; border:1px solid rgba(220,195,130,.4); border-radius:20px; color:#f5e8c3; background:rgba(190,157,91,.16); cursor:pointer; font:inherit; font-size:13px; }
+.sound-form-actions button:first-child { color:#17203d; background:#d9c28c; font-weight:700; }
+.sound-message { min-height:22px; margin-top:10px; color:#d9c28c; font-size:13px; }
+.sound-library-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:38px 0 16px; }
+.sound-library-heading h3 { margin:0; }
+.sound-library-heading span { color:#c5cce0; font-size:13px; }
+.sound-memory-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.sound-card { min-width:0; padding:20px; background:rgba(255,255,255,.055); border:1px solid rgba(220,195,130,.2); border-left:3px solid #c5ae78; border-radius:12px; }
+.sound-card h4 { color:#e8d39b; font-size:17px; overflow-wrap:anywhere; }
+.sound-card-date { margin:5px 0 12px; color:#aebbd3; font-size:12px; }
+.sound-card audio { display:block; width:100%; margin:12px 0; }
+.sound-card-story { color:#cbd0e1; line-height:1.7; font-size:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+.sound-card-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+.sound-card-actions button { padding:7px 12px; font-size:12px; }
+.sound-empty { grid-column:1/-1; padding:24px; color:#aebbd3; text-align:center; border:1px dashed rgba(220,195,130,.25); border-radius:12px; }
+.sound-backup-tools { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:25px; }
+.sound-backup-tools small { flex-basis:100%; }
+.sound-storage-note { margin-top:18px; font-size:12px; color:#aebbd3 !important; }
+body.new-year-2027 .sound-memory-section { color:var(--ink); }
+body.new-year-2027 .sound-eyebrow { color:var(--orange); }
+body.new-year-2027 .sound-editor { background:#f8f0e4; border:1px dashed #d9bea0; border-radius:5px 18px 5px 18px; }
+body.new-year-2027 .sound-editor h3, body.new-year-2027 .sound-library-heading h3 { color:#b95f43; }
+body.new-year-2027 .sound-editor label { color:#665548; }
+body.new-year-2027 .sound-editor input:not([type=file]), body.new-year-2027 .sound-editor textarea { color:var(--ink); background:#fffdf8; border:1px solid #dfcdb5; }
+body.new-year-2027 .sound-file-hint, body.new-year-2027 .sound-backup-tools small, body.new-year-2027 .sound-library-heading span, body.new-year-2027 .sound-storage-note { color:var(--muted) !important; }
+body.new-year-2027 .sound-message { color:var(--orange); }
+body.new-year-2027 .sound-card { background:#fffdf8; border:1px solid #eadcc9; border-left:4px solid var(--yellow); border-radius:4px 14px 4px 14px; box-shadow:3px 4px 0 rgba(114,91,66,.04); }
+body.new-year-2027 .sound-card h4 { color:#b95f43; }
+body.new-year-2027 .sound-card-date, body.new-year-2027 .sound-card-story, body.new-year-2027 .sound-empty { color:#78695d; }
+body.new-year-2027 .sound-empty { border-color:#dfcdb5; }
+body.new-year-2027 .sound-form-actions button:first-child { color:white; background:var(--orange); }
+body.new-year-2027 .sound-form-actions button, body.new-year-2027 .sound-backup-tools button, body.new-year-2027 .sound-import-label, body.new-year-2027 .sound-card-actions button { color:#694b3d; background:#f5e6d0; border-color:#dfc29a; }
+@media(max-width:650px) { .sound-memory-list { grid-template-columns:1fr; } .sound-editor { padding:18px 14px; } .sound-library-heading { align-items:flex-start; } }

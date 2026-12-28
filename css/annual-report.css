@@ -1,0 +1,232 @@
+
+/* =======================================
+   2026 年度成绩单
+   深蓝星空主题
+======================================= */
+
+.annual-report-section {
+    margin: 70px auto;
+    padding: 35px 25px;
+    max-width: 1000px;
+    text-align: center;
+    color: #f5f0df;
+    background: rgba(12, 24, 53, 0.78);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 20px;
+}
+
+.annual-report-description {
+    color: #c5cce0;
+    margin-bottom: 30px;
+}
+
+.report-cover {
+    padding: 45px 20px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 50% 0%,
+        rgba(80, 112, 180, 0.35),
+        transparent 65%),
+        rgba(18, 35, 75, 0.8);
+}
+
+.report-year {
+    display: block;
+    color: #e8c978;
+    font-size: 48px;
+    letter-spacing: 8px;
+    font-weight: bold;
+}
+
+.report-cover h3 {
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.report-cover p {
+    color: #c5cce0;
+}
+
+.report-statistics {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin: 30px 0;
+}
+
+.report-stat-card {
+    padding: 22px 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 12px;
+}
+
+.report-stat-icon {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.report-stat-number {
+    display: block;
+    color: #e8c978;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.report-stat-card small {
+    display: block;
+    color: #c5cce0;
+    margin-top: 8px;
+}
+
+.report-highlights {
+    text-align: left;
+    margin-top: 40px;
+}
+
+.report-highlight-group {
+    margin: 25px 0;
+    padding: 22px;
+    border-left: 3px solid #d4af37;
+    background: rgba(255, 255, 255, 0.045);
+    border-radius: 8px;
+}
+
+.report-highlight-group h3 {
+    color: #e8c978;
+    margin-top: 0;
+}
+
+.report-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.report-item:last-child {
+    border-bottom: none;
+}
+
+.report-item strong {
+    color: #ffffff;
+}
+
+.report-item p,
+.report-empty,
+.report-more {
+    color: #c5cce0;
+    line-height: 1.8;
+}
+
+.report-review {
+    margin-top: 35px;
+    padding: 25px;
+    text-align: left;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+}
+
+.report-review h3 {
+    color: #e8c978;
+    text-align: center;
+}
+
+.report-review-item {
+    margin: 20px 0;
+}
+
+.report-review-item strong {
+    color: #e8c978;
+}
+
+.report-review-item p {
+    line-height: 1.8;
+    color: #f5f0df;
+    white-space: pre-wrap;
+}
+
+.report-ending {
+    margin: 35px 0 20px;
+    color: #e8c978;
+    line-height: 1.8;
+}
+
+.report-tip {
+    color: #b8c2dc;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+/* 手机适配 */
+@media (max-width: 600px) {
+    .annual-report-section {
+        padding: 25px 15px;
+    }
+
+    .report-statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .report-cover {
+        padding: 35px 12px;
+    }
+
+    .report-year {
+        font-size: 38px;
+    }
+
+    .report-cover h3 {
+        font-size: 20px;
+    }
+}
+
+/* 打印时隐藏其他页面内容 */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #annualReport,
+    #annualReport * {
+        visibility: visible;
+    }
+
+    #annualReport {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 20px;
+        color: #222;
+        background: white;
+        border: none;
+    }
+
+    #annualReport .report-cover,
+    #annualReport .report-stat-card,
+    #annualReport .report-highlight-group,
+    #annualReport .report-review {
+        color: #222;
+        background: white;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+    }
+
+    #annualReport h2,
+    #annualReport h3,
+    #annualReport strong,
+    #annualReport p,
+    #annualReport small,
+    #annualReport .report-stat-number {
+        color: #222;
+    }
+
+    #annualReport button,
+    #annualReport .report-tip {
+        display: none;
+    }
+}

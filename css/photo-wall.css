@@ -1,0 +1,437 @@
+/* 照片墙整体 */
+
+.photo-wall-section {
+    width: 100%;
+    max-width: 1100px;
+    margin: 70px auto 60px;
+    padding: 45px 30px;
+    color: #f5f0df;
+    background: rgba(10, 20, 55, 0.72);
+    border: 1px solid rgba(220, 195, 130, 0.25);
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(20, 50, 110, 0.25);
+}
+
+.photo-wall-section h2 {
+    color: #e8d39b;
+    text-align: center;
+    font-size: 36px;
+    letter-spacing: 5px;
+    margin: 12px 0;
+}
+
+.photo-wall-description {
+    color: #c5cce0;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* 照片编辑区 */
+
+.photo-editor {
+    max-width: 650px;
+    margin: 0 auto 55px;
+    padding: 28px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(220, 195, 130, 0.18);
+    border-radius: 16px;
+}
+
+.photo-editor h3 {
+    color: #e8d39b;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.photo-editor label {
+    display: block;
+    color: #d8d9e8;
+    margin: 16px 0 8px;
+}
+
+.photo-editor input,
+.photo-editor textarea {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    color: #f5f0df;
+    background: rgba(5, 15, 45, 0.8);
+    border: 1px solid rgba(220, 195, 130, 0.3);
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.photo-editor input[type="file"] {
+    padding: 10px;
+}
+
+.photo-editor input:focus,
+.photo-editor textarea:focus {
+    outline: none;
+    border-color: #d8bd7c;
+}
+
+.photo-editor textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+#photoPreview {
+    display: block;
+    max-width: 100%;
+    max-height: 260px;
+    margin: 15px auto;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+#photoPreview[hidden] {
+    display: none;
+}
+
+.photo-editor button {
+    margin-top: 18px;
+}
+
+#photoMessage {
+    min-height: 22px;
+    margin-top: 12px;
+    color: #d9c28c;
+    text-align: center;
+}
+
+/* 错落照片墙 */
+
+.photo-gallery {
+    columns: 3 230px;
+    column-gap: 22px;
+    text-align: left;
+}
+
+.photo-card {
+    display: inline-block;
+    width: 100%;
+    margin: 0 0 22px;
+    padding: 12px 12px 18px;
+    box-sizing: border-box;
+    break-inside: avoid;
+    background: #f1eadb;
+    color: #27304a;
+    border-radius: 4px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    transform: rotate(-1deg);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.photo-card:nth-child(even) {
+    transform: rotate(1.2deg);
+}
+
+.photo-card:nth-child(3n) {
+    transform: rotate(-0.5deg);
+}
+
+.photo-card:hover {
+    transform: rotate(0deg) translateY(-5px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.photo-card img {
+    display: block;
+    width: 100%;
+    max-height: 330px;
+    object-fit: cover;
+    background: #d8d2c5;
+}
+
+.photo-card h3 {
+    margin: 14px 2px 8px;
+    color: #29334e;
+    font-size: 17px;
+}
+
+.photo-card p {
+    margin: 6px 2px;
+    color: #5d6371;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.photo-card .photo-date {
+    color: #8c7952;
+    font-size: 12px;
+}
+
+.photo-card button {
+    padding: 7px 13px;
+    margin: 10px 5px 0 0;
+    color: #34405b;
+    border: 1px solid #b6a77e;
+    background: transparent;
+    font-size: 12px;
+}
+
+.photo-card button:hover {
+    color: white;
+    background: #34405b;
+}
+
+.photo-empty {
+    color: #aebbd3;
+    text-align: center;
+    padding: 35px 10px;
+}
+
+/* 手机端 */
+
+@media (max-width: 600px) {
+    .photo-wall-section {
+        padding: 30px 16px;
+    }
+
+    .photo-wall-section h2 {
+        font-size: 28px;
+    }
+
+    .photo-editor {
+        padding: 18px 13px;
+    }
+
+   .photo-gallery {
+    column-count: 2;
+    column-width: auto;
+    column-gap: 12px;
+}
+
+.photo-card {
+    width: 100%;
+    margin-bottom: 14px;
+    break-inside: avoid;
+}
+
+    .photo-card {
+        padding: 8px 8px 13px;
+        margin-bottom: 14px;
+    }
+
+    .photo-card img {
+        max-height: 230px;
+    }
+}
+@media (max-width: 600px) {
+    .photo-gallery {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 15px !important;
+        columns: unset !important;
+    }
+
+    .photo-card {
+        width: 100% !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+}
+/* =================================
+   照片放大预览窗口
+================================= */
+
+.photo-lightbox[hidden] {
+    display: none;
+}
+
+.photo-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(3, 7, 20, 0.92);
+    backdrop-filter: blur(8px);
+}
+
+.photo-lightbox-content {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 25px;
+    text-align: center;
+    background: #111b38;
+    border: 1px solid rgba(220, 195, 130, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+}
+
+.photo-lightbox-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(220, 195, 130, 0.5);
+    border-radius: 50%;
+    color: #f5e4bd;
+    background: rgba(10, 20, 45, 0.85);
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.photo-lightbox-content > img {
+    display: block;
+    max-width: 100%;
+    max-height: 60vh;
+    margin: 10px auto 20px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.photo-lightbox-info h3 {
+    color: #e8d39b;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.photo-lightbox-info p {
+    color: #cbd0e1;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+#lightboxDate {
+    color: #c5ae78;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+/* 手机端预览 */
+
+@media (max-width: 600px) {
+    .photo-lightbox {
+        padding: 12px;
+    }
+
+    .photo-lightbox-content {
+        padding: 18px 14px;
+        max-height: 92vh;
+    }
+
+    .photo-lightbox-content > img {
+        max-height: 55vh;
+    }
+
+    .photo-lightbox-info h3 {
+        font-size: 19px;
+    }
+}
+
+/* =========================================================
+   2027 手绘杂志主题：照片墙与放大预览
+   仅调整外观，保留原有上传、编辑、删除和 IndexedDB 功能
+========================================================= */
+body.new-year-2027 .photo-wall-section {
+    color: #493d34;
+    background: #fffaf1;
+    border: 1px solid #e7d7c3;
+    border-radius: 5px 22px 5px 22px;
+    box-shadow: 7px 8px 0 rgba(114,91,66,.055);
+}
+body.new-year-2027 .photo-wall-section h2 { color: #493d34; }
+body.new-year-2027 .photo-wall-description { color: #867365; }
+body.new-year-2027 .photo-editor {
+    background: #f8f0e4;
+    border: 1px dashed #d9bea0;
+    border-radius: 5px 18px 5px 18px;
+}
+body.new-year-2027 .photo-editor h3 { color: #b95f43; }
+body.new-year-2027 .photo-editor label { color: #665548; }
+body.new-year-2027 .photo-editor input,
+body.new-year-2027 .photo-editor textarea {
+    color: #493d34;
+    background: #fffdf8;
+    border: 1px solid #dfcdb5;
+    border-radius: 8px;
+}
+body.new-year-2027 .photo-editor input::placeholder,
+body.new-year-2027 .photo-editor textarea::placeholder { color: #aa9988; }
+body.new-year-2027 .photo-editor input:focus,
+body.new-year-2027 .photo-editor textarea:focus {
+    border-color: #d96f4d;
+    box-shadow: 0 0 0 3px rgba(217,111,77,.10);
+}
+body.new-year-2027 .photo-card {
+    position: relative;
+    padding: 12px 12px 18px;
+    color: #493d34;
+    background: #fffdf8;
+    border: 1px solid #eadcc9;
+    border-radius: 3px;
+    box-shadow: 4px 7px 16px rgba(90,68,48,.12);
+}
+body.new-year-2027 .photo-card::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 58px;
+    height: 17px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: rgba(231,185,95,.35);
+    border-left: 1px solid rgba(190,145,72,.12);
+    border-right: 1px solid rgba(190,145,72,.12);
+}
+body.new-year-2027 .photo-card img {
+    background: #f0e5d6;
+    border: 1px solid #eee3d5;
+}
+body.new-year-2027 .photo-card h3 { color: #493d34; }
+body.new-year-2027 .photo-card p { color: #78695d; }
+body.new-year-2027 .photo-card .photo-date { color: #b66a4e; }
+body.new-year-2027 .photo-card button {
+    color: #694b3d;
+    background: #f7ead8;
+    border: 1px solid #dfc29a;
+}
+body.new-year-2027 .photo-card button:hover {
+    color: white;
+    background: #d96f4d;
+    border-color: #d96f4d;
+}
+body.new-year-2027 .photo-empty { color: #9a8877; }
+
+/* 放大预览也保持同一套暖色纸张风格 */
+body.new-year-2027 .photo-lightbox {
+    background: rgba(55,42,32,.72);
+    backdrop-filter: blur(7px);
+}
+body.new-year-2027 .photo-lightbox-content {
+    color: #493d34;
+    background: #fffaf1;
+    border: 1px solid #e7d7c3;
+    border-radius: 5px 20px 5px 20px;
+    box-shadow: 0 18px 55px rgba(25,18,12,.28);
+}
+body.new-year-2027 .photo-lightbox-close {
+    color: #694b3d;
+    background: #f7ead8;
+    border: 1px solid #dfc29a;
+}
+body.new-year-2027 .photo-lightbox-info h3 { color: #b95f43; }
+body.new-year-2027 .photo-lightbox-info p { color: #78695d; }
+body.new-year-2027 #lightboxDate { color: #b66a4e; }
+
+@media (max-width: 600px) {
+    body.new-year-2027 .photo-card::before {
+        width: 46px;
+        height: 14px;
+        top: -6px;
+    }
+}

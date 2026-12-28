@@ -1,0 +1,64 @@
+/* 好友祝福墙：默认沿用 2026 星夜主题 */
+.friend-wall-section {
+    width: min(900px, calc(100% - 30px));
+    margin: 36px auto;
+    padding: 38px 28px;
+    color: #e9e7df;
+    text-align: left;
+    background: rgba(10, 20, 55, .78);
+    border: 1px solid rgba(220, 195, 130, .28);
+    border-radius: 18px;
+}
+.friend-wall-kicker { color: #c5ae78; font-size: 11px; letter-spacing: 3px; text-align: center; }
+.friend-wall-section > h2 { margin: 10px 0; color: #e8d39b; text-align: center; }
+.friend-wall-intro { color: #c5cce0; text-align: center; line-height: 1.8; }
+.friend-wish-form { max-width: 650px; margin: 28px auto 38px; padding: 22px; background: rgba(255,255,255,.045); border: 1px solid rgba(220,195,130,.2); border-radius: 14px; }
+.friend-wish-form label { display: block; margin: 12px 0 7px; color: #e8d39b; font-size: 14px; }
+.friend-wish-form input, .friend-wish-form textarea { box-sizing: border-box; width: 100%; padding: 12px 14px; color: #f5f1e8; background: rgba(4,10,30,.55); border: 1px solid rgba(220,195,130,.3); border-radius: 9px; font: inherit; }
+.friend-wish-form input:focus, .friend-wish-form textarea:focus { outline: 2px solid rgba(220,195,130,.35); border-color: #d8bc83; }
+.friend-wish-form textarea { resize: vertical; }
+.friend-form-bottom { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.friend-form-bottom small { color: #aeb8d0; }
+.friend-form-bottom button { padding: 10px 20px; color: #17213c; background: #e8d39b; border: 0; border-radius: 22px; cursor: pointer; }
+.friend-wall-message { min-height: 1.4em; margin: 10px 0 0; color: #d9c58e; font-size: 13px; }
+.friend-wall-message.is-error { color: #ffb4a8; }
+.friend-wall-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(220,195,130,.25); padding-bottom: 10px; }
+.friend-wall-heading h3 { margin: 0; color: #e8d39b; }
+.friend-wall-heading span { color: #aeb8d0; font-size: 13px; }
+.friend-wish-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; margin-top: 18px; }
+.friend-wish-card { position: relative; min-width: 0; padding: 18px 18px 42px; color: #e9e3d6; background: rgba(255,255,255,.07); border: 1px solid rgba(220,195,130,.2); border-radius: 4px 14px 4px 14px; }
+.friend-wish-card:nth-child(3n+2) { transform: rotate(.4deg); }
+.friend-wish-card-top { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.friend-wish-card-top strong { color: #e8d39b; overflow-wrap: anywhere; }
+.friend-wish-card-top time { flex: 0 0 auto; color: #aeb8d0; font-size: 11px; }
+.friend-wish-card > p { margin: 13px 0 0; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.friend-wish-delete { position: absolute; right: 14px; bottom: 10px; padding: 4px 9px; color: #c5cce0; background: transparent; border: 1px solid rgba(197,204,224,.25); border-radius: 14px; font-size: 11px; cursor: pointer; }
+.friend-wish-empty { grid-column: 1 / -1; padding: 28px 12px; color: #aeb8d0; text-align: center; border: 1px dashed rgba(220,195,130,.25); border-radius: 12px; }
+.friend-wall-local-note { margin: 24px 0 0; color: #9eabc7; font-size: 12px; line-height: 1.7; text-align: center; }
+
+/* 2027 杂志 × 手绘主题 */
+body.new-year-2027 .friend-wall-section { color: #493d34; background: #fffaf1; border: 1px solid #e7d7c3; box-shadow: 7px 8px 0 rgba(114,91,66,.055); border-radius: 4px 22px 4px 22px; }
+body.new-year-2027 .friend-wall-kicker { color: #a4876d; }
+body.new-year-2027 .friend-wall-section > h2, body.new-year-2027 .friend-wall-heading h3 { color: #b95f43; }
+body.new-year-2027 .friend-wall-intro { color: #78695d; }
+body.new-year-2027 .friend-wish-form { background: #f8f0e4; border: 1px dashed #d9bea0; border-radius: 4px 16px 4px 16px; }
+body.new-year-2027 .friend-wish-form label { color: #8b604c; }
+body.new-year-2027 .friend-wish-form input, body.new-year-2027 .friend-wish-form textarea { color: #493d34; background: #fffdf8; border: 1px solid #dfcdb5; }
+body.new-year-2027 .friend-wish-form input::placeholder, body.new-year-2027 .friend-wish-form textarea::placeholder { color: #aa9988; }
+body.new-year-2027 .friend-form-bottom small, body.new-year-2027 .friend-wall-heading span { color: #927e6d; }
+body.new-year-2027 .friend-form-bottom button { color: #fffaf1; background: #d96f4d; }
+body.new-year-2027 .friend-wall-message { color: #b95f43; }
+body.new-year-2027 .friend-wall-message.is-error { color: #b04435; }
+body.new-year-2027 .friend-wall-heading { border-bottom-color: #ead8c0; }
+body.new-year-2027 .friend-wish-card { color: #665548; background: #fffdf8; border: 1px solid #eadcc9; box-shadow: 3px 4px 0 rgba(114,91,66,.04); }
+body.new-year-2027 .friend-wish-card:nth-child(3n+2) { transform: rotate(.4deg); }
+body.new-year-2027 .friend-wish-card-top strong { color: #b95f43; }
+body.new-year-2027 .friend-wish-card-top time, body.new-year-2027 .friend-wall-local-note { color: #9a8877; }
+body.new-year-2027 .friend-wish-delete { color: #8b7565; border-color: #dfcdb5; }
+body.new-year-2027 .friend-wish-empty { color: #927e6d; border-color: #dfcdb5; }
+@media (max-width: 600px) {
+    .friend-wall-section { padding: 28px 16px; }
+    .friend-wish-form { padding: 16px; }
+    .friend-wish-list { grid-template-columns: 1fr; }
+    .friend-wish-card:nth-child(3n+2) { transform: none; }
+}

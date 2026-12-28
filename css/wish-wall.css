@@ -1,0 +1,113 @@
+/* 第三步：新年愿望墙与未来的信。独立样式，不改动其他模块。 */
+.wish-wall-section {
+    width: min(920px, 100%);
+    margin: 56px auto;
+    padding: 34px 28px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 22px;
+    background: rgba(12, 25, 54, .72);
+    color: #f5f0df;
+    box-shadow: 0 18px 48px rgba(0,0,0,.16);
+}
+.wish-wall-section h2, .wish-wall-section h3 { text-align: center; }
+.wish-wall-intro { text-align: center; line-height: 1.8; }
+.wish-editor, .wish-list-area, .future-letter {
+    margin-top: 28px;
+    padding: 24px;
+    border: 1px solid rgba(230,207,151,.28);
+    border-radius: 16px;
+    background: rgba(255,255,255,.055);
+}
+.wish-wall-section label { display: block; margin: 12px 0 7px; }
+.wish-wall-section textarea, .wish-wall-section input[type="date"] {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(230,207,151,.42);
+    border-radius: 10px;
+    background: rgba(4,12,31,.55);
+    color: inherit;
+    font: inherit;
+}
+.wish-wall-section textarea { resize: vertical; }
+.wish-form-actions, .wish-backup-actions, .wish-card-actions, .wish-filters {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+}
+.wish-wall-section button, .wish-import-label {
+    padding: 10px 16px;
+    border: 1px solid rgba(230,207,151,.55);
+    border-radius: 999px;
+    background: rgba(230,207,151,.14);
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+.wish-wall-section button:hover, .wish-import-label:hover { background: rgba(230,207,151,.25); }
+.wish-wall-section button:focus-visible, .wish-import-label:focus-visible,
+.wish-wall-section input:focus-visible, .wish-wall-section textarea:focus-visible {
+    outline: 2px solid #e9c978; outline-offset: 3px;
+}
+.wish-list-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.wish-list-heading h3 { text-align: left; }
+.wish-filters { margin: 12px 0 18px; }
+.wish-filters button.active { background: #d8bd79; color: #1d2741; }
+.wish-card {
+    display: flex; justify-content: space-between; align-items: center; gap: 18px;
+    margin: 12px 0; padding: 16px;
+    border: 1px solid rgba(230,207,151,.25); border-radius: 13px;
+    background: rgba(255,255,255,.06);
+}
+.wish-done-label { display: flex !important; align-items: flex-start; gap: 10px; margin: 0 !important; cursor: pointer; }
+.wish-done-label input { margin-top: 5px; accent-color: #d8bd79; }
+.wish-card-text { line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wish-card.is-done .wish-card-text { text-decoration: line-through; opacity: .65; }
+.wish-target-date, .wish-storage-note { margin: 8px 0 0; opacity: .72; font-size: .88rem; }
+.wish-card-actions { flex-shrink: 0; }
+.wish-card-actions button { padding: 7px 12px; font-size: .9rem; }
+.wish-card-actions .wish-delete { border-color: rgba(220,130,120,.5); }
+.wish-empty { padding: 18px; text-align: center; opacity: .75; }
+.wish-backup-actions { margin-top: 20px; }
+.wish-backup-actions input[type="file"] { display: none; }
+.wish-import-label { display: inline-block; }
+#wishMessage.is-error { color: #ffb6a9; }
+.future-letter-status, .unlocked-letter {
+    margin-top: 16px; padding: 16px; border-radius: 12px;
+    background: rgba(255,255,255,.07); line-height: 1.8;
+}
+.unlocked-letter p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.wish-wall-section [hidden] { display: none !important; }
+
+/* 跨年后暖色杂志主题 */
+body.new-year-2027 .wish-wall-section {
+    color: #49382c; background: #fff8e9; border-color: #e9d9bd;
+    box-shadow: 0 18px 45px rgba(110,75,40,.09);
+}
+body.new-year-2027 .wish-editor,
+body.new-year-2027 .wish-list-area,
+body.new-year-2027 .future-letter {
+    background: #fffdf7; border-color: #ead8b9;
+}
+body.new-year-2027 .wish-wall-section textarea,
+body.new-year-2027 .wish-wall-section input[type="date"] {
+    background: #fffefa; color: #49382c; border-color: #ddc7a4;
+}
+body.new-year-2027 .wish-wall-section button,
+body.new-year-2027 .wish-import-label {
+    color: #5a3d2b; background: #f4e5c8; border-color: #d9bd8d;
+}
+body.new-year-2027 .wish-filters button.active { background: #b95f43; color: #fffaf0; }
+body.new-year-2027 .wish-card { background: #fffaf0; border-color: #ead8b9; }
+body.new-year-2027 .future-letter-status,
+body.new-year-2027 .unlocked-letter { background: #f8edda; }
+
+@media (max-width: 600px) {
+    .wish-wall-section { margin: 32px auto; padding: 24px 14px; border-radius: 16px; }
+    .wish-editor, .wish-list-area, .future-letter { padding: 17px 13px; }
+    .wish-card { align-items: flex-start; flex-direction: column; }
+    .wish-card-actions { align-self: flex-end; }
+    .wish-list-heading { align-items: flex-start; flex-direction: column; }
+}
+
+/* 未来信删除按钮 */
+.delete-future-letter { display: block; margin-top: 12px; border-color: rgba(220,130,120,.55) !important; }
+body.new-year-2027 .delete-future-letter { color: #8b3f32 !important; background: #f8e6df !important; }
